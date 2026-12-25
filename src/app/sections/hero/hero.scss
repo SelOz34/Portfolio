@@ -72,7 +72,7 @@
 .hero__email {
   position: absolute;
   bottom: 14%;
-  left: clamp(25px, 6.944vw, 100px);
+  left: max(clamp(25px, 6.944vw, 100px), calc((100% - 1440px) / 2 + 100px));
   z-index: 1;
   color: var(--color-text);
   font-family: var(--font-body);
@@ -84,7 +84,7 @@
 
 .hero__scroll {
   position: absolute;
-  right: clamp(25px, 6.944vw, 100px);
+  right: max(clamp(25px, 6.944vw, 100px), calc((100% - 1440px) / 2 + 100px));
   bottom: 13%;
   z-index: 1;
   display: flex;

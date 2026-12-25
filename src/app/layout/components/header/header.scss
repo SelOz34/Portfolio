@@ -20,6 +20,8 @@
   align-items: center;
   justify-content: space-between;
   height: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
   padding-inline: clamp(25px, 6.944vw, 100px);
 }
 

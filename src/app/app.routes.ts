@@ -5,7 +5,7 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     loadComponent: () => import('./pages/home/home').then((module) => module.Home),
-    title: 'Portfolio',
+    title: 'Selim Özbek – Portfolio',
   },
   {
     path: 'legal-notice',

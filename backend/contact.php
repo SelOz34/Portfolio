@@ -3,15 +3,13 @@
 declare(strict_types=1);
 
 // Contact form configuration.
-$siteEmail = 's.oezbek@soz-studio.de';
-
 $testMode = getenv('CONTACT_TEST_MODE') === '1';
-$mailEnabled = getenv('CONTACT_ENABLE_MAIL') === '1';
 
-// Allowed browser origins for local development.
+// Allowed browser origins for development and production.
 $allowedOrigins = [
     'http://localhost:4200',
     'http://127.0.0.1:4200',
+    'https://portfolio.selim-ozbek.de',
 ];
 
 header('Content-Type: application/json; charset=utf-8');
@@ -194,14 +192,7 @@ $mailBody = "
     {$safeMessage}
 ";
 
-$headers = [
-    'MIME-Version: 1.0',
-    'Content-Type: text/html; charset=UTF-8',
-    'From: Website Contact <' . $siteEmail . '>',
-    'Reply-To: ' . $email,
-];
-
-// Simulate processing without sending email.
+// Local test mode does not contact the SMTP server.
 if ($testMode) {
     respond(200, [
         'success' => true,
@@ -210,26 +201,102 @@ if ($testMode) {
     ]);
 }
 
-// Real email delivery must be explicitly enabled.
-if (!$mailEnabled) {
+$mailerDirectory = '/home/u358772734/portfolio-mailer';
+$autoloadPath = $mailerDirectory . '/vendor/autoload.php';
+$configPath = $mailerDirectory . '/smtp-config.php';
+$rateLimitDirectory = $mailerDirectory . '/rate-limit';
+
+if (
+    !is_readable($autoloadPath) ||
+    !is_readable($configPath) ||
+    !is_dir($rateLimitDirectory) ||
+    !is_writable($rateLimitDirectory)
+) {
+    error_log('Contact form: SMTP dependencies or rate-limit storage unavailable');
     respond(503, [
         'success' => false,
-        'error' => 'Email delivery is not configured',
+        'error' => 'Email service unavailable',
     ]);
 }
 
-$success = mail(
-    $siteEmail,
-    $subject,
-    $mailBody,
-    implode("\r\n", $headers)
-);
+// Limit submissions per client IP to three within fifteen minutes.
+$clientIp = $_SERVER['REMOTE_ADDR'] ?? '';
+if (!filter_var($clientIp, FILTER_VALIDATE_IP)) {
+    respond(400, ['success' => false, 'error' => 'Invalid client address']);
+}
 
-if (!$success) {
-    respond(500, [
-        'success' => false,
-        'error' => 'Mail delivery failed',
-    ]);
+$limitFile = $rateLimitDirectory . '/' . hash('sha256', $clientIp) . '.json';
+$limitHandle = fopen($limitFile, 'c+');
+if ($limitHandle === false) {
+    error_log('Contact form: could not open rate-limit file');
+    respond(503, ['success' => false, 'error' => 'Email service unavailable']);
+}
+
+if (!flock($limitHandle, LOCK_EX)) {
+    fclose($limitHandle);
+    respond(503, ['success' => false, 'error' => 'Email service unavailable']);
+}
+
+$history = json_decode(stream_get_contents($limitHandle) ?: '[]', true);
+$now = time();
+$history = is_array($history) ? $history : [];
+$history = array_values(array_filter(
+    $history,
+    static fn ($value): bool => is_int($value) && $value > $now - 900
+));
+
+if (count($history) >= 3) {
+    flock($limitHandle, LOCK_UN);
+    fclose($limitHandle);
+    header('Retry-After: 900');
+    respond(429, ['success' => false, 'error' => 'Too many requests']);
+}
+
+$history[] = $now;
+rewind($limitHandle);
+$encodedHistory = json_encode($history);
+$stored = $encodedHistory !== false
+    && ftruncate($limitHandle, 0)
+    && fwrite($limitHandle, $encodedHistory) === strlen($encodedHistory)
+    && fflush($limitHandle);
+flock($limitHandle, LOCK_UN);
+fclose($limitHandle);
+
+if (!$stored) {
+    error_log('Contact form: could not update rate-limit file');
+    respond(503, ['success' => false, 'error' => 'Email service unavailable']);
+}
+
+require_once $autoloadPath;
+
+try {
+    $config = require $configPath;
+    if (!is_array($config)) {
+        throw new RuntimeException('Invalid SMTP configuration');
+    }
+
+    $mail = new \PHPMailer\PHPMailer\PHPMailer(true);
+    $mail->isSMTP();
+    $mail->Host = $config['host'];
+    $mail->Port = (int) $config['port'];
+    $mail->SMTPAuth = true;
+    $mail->Username = $config['username'];
+    $mail->Password = $config['password'];
+    $mail->SMTPSecure = \PHPMailer\PHPMailer\PHPMailer::ENCRYPTION_SMTPS;
+    $mail->CharSet = 'UTF-8';
+    $mail->Timeout = 15;
+
+    $mail->setFrom($config['from_email'], $config['from_name']);
+    $mail->addAddress($config['to_email']);
+    $mail->addReplyTo($email, $name);
+    $mail->Subject = $subject;
+    $mail->isHTML(true);
+    $mail->Body = $mailBody;
+    $mail->AltBody = "Name: {$name}\nEmail: {$email}\n\nMessage:\n{$message}";
+    $mail->send();
+} catch (\Throwable $exception) {
+    error_log('Contact form: SMTP delivery failed (' . get_class($exception) . ')');
+    respond(500, ['success' => false, 'error' => 'Mail delivery failed']);
 }
 
 respond(200, [

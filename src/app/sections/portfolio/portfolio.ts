@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  inject,
+} from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../core/language.service';
 
@@ -30,6 +37,43 @@ export class Portfolio {
   private readonly languageService = inject(LanguageService);
 
   protected readonly language = this.languageService.language;
+  private readonly element = inject(ElementRef<HTMLElement>);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    afterNextRender(() => {
+      if (
+        !('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        return;
+      }
+
+      const host = this.element.nativeElement as HTMLElement;
+      const cards = host.querySelectorAll<HTMLElement>(
+        '.portfolio__project',
+      );
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('portfolio__project--visible');
+              observer.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.1 },
+      );
+
+      for (const card of cards) {
+        card.classList.add('portfolio__project--motion-ready');
+        observer.observe(card);
+      }
+
+      this.destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
 
   protected readonly projects: readonly PortfolioProject[] = [
     {

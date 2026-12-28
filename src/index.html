@@ -2,8 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Selim Özbek – Portfolio</title>
+  <title>Selim Ã–zbek â€“ Portfolio</title>
   <base href="/">
+  <script>
+    if (
+      window.location.pathname === '/' &&
+      performance.getEntriesByType('navigation')[0]?.type === 'reload'
+    ) {
+      history.scrollRestoration = 'manual';
+
+      if (window.location.hash) {
+        history.replaceState(
+          history.state,
+          '',
+          window.location.pathname + window.location.search
+        );
+      }
+
+      window.scrollTo(0, 0);
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 </head>

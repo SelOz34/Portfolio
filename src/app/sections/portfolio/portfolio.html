@@ -18,7 +18,9 @@
           </h3>
 
           <div
+            #projectImage
             class="portfolio__image-wrapper"
+            (pointerdown)="projectImage.focus()"
             role="group"
             tabindex="0"
             [attr.aria-label]="

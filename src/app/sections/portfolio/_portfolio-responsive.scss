@@ -304,3 +304,36 @@
     transition: none;
   }
 }
+
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .portfolio__image {
+    filter: grayscale(100%);
+    transition: filter 250ms ease;
+  }
+
+  .portfolio__frame,
+  .portfolio__arrow-circle {
+    opacity: 0;
+    transition: opacity 250ms ease;
+  }
+
+  .portfolio__arrow {
+    transform: rotate(0);
+    transition: transform 300ms ease;
+  }
+
+  .portfolio__image-wrapper:is(:focus, :active) {
+    .portfolio__image {
+      filter: none;
+    }
+
+    .portfolio__frame,
+    .portfolio__arrow-circle {
+      opacity: 1;
+    }
+
+    .portfolio__arrow {
+      transform: rotate(-135deg);
+    }
+  }
+}

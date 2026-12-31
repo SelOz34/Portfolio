@@ -99,7 +99,7 @@ export class Portfolio {
         en: 'Jump, run and throw game based on object-oriented approach. Help Pepe to find coins and tabasco salsa to fight against the crazy hen.',
       },
       githubUrl: 'https://github.com/SelOz34/Polo-Loco',
-      liveUrl: 'https://selimoezbek.developerakademie.net/PoloLoco/index.html',
+      liveUrl: 'https://pollo-loco.selim-ozbek.de',
       showLiveTest: true,
     },
     {

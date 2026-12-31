@@ -27,8 +27,8 @@ export class References {
   protected readonly selectedReference = signal<ReferenceItem | null>(null);
 
   protected readonly references: readonly ReferenceItem[] = [
-    { id: 'v-schuster', name: 'M. Mustermann' },
-    { id: 'e-eichinger', name: 'N. Musterfrau' },
+    { id: 'v-schuster', name: 'K. Centamore' },
+    { id: 'e-eichinger', name: 'A. Klassen' },
     { id: 'i-nuber', name: 'I. Oernek' },
   ];
 

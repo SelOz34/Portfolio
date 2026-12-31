@@ -50,9 +50,7 @@ export class Portfolio {
       }
 
       const host = this.element.nativeElement as HTMLElement;
-      const cards = host.querySelectorAll<HTMLElement>(
-        '.portfolio__project',
-      );
+      const cards = host.querySelectorAll<HTMLElement>('.portfolio__project');
 
       const observer = new IntersectionObserver(
         (entries) => {
@@ -80,7 +78,7 @@ export class Portfolio {
       id: 'pokedex',
       title: 'Pokédex',
       imageSrc: '/img/projects/pokedex.png',
-      completionDate: '01/04',
+      completionDate: '10/26',
       technologies: ['JavaScript', 'HTML', 'CSS', 'Api'],
       description: {
         de: 'Basierend auf der PokéAPI – einer einfachen Bibliothek, die Pokémon-Informationen bereitstellt und katalogisiert.',
@@ -94,7 +92,7 @@ export class Portfolio {
       id: 'pollo-loco',
       title: 'Pollo Loco',
       imageSrc: '/img/projects/pollo-loco.png',
-      completionDate: '02/04',
+      completionDate: '11/26',
       technologies: ['JavaScript', 'HTML', 'CSS'],
       description: {
         de: 'Ein objektorientiertes Spiel zum Springen, Laufen und Werfen. Hilf Pepe dabei, Münzen und Tabasco-Salsa zu finden, um gegen das verrückte Huhn zu kämpfen.',
@@ -108,7 +106,7 @@ export class Portfolio {
       id: 'join',
       title: 'Join',
       imageSrc: '/img/projects/join.png',
-      completionDate: '03/04',
+      completionDate: '12/26',
       technologies: ['Angular', 'TypeScript', 'HTML', 'CSS', 'Firebase'],
       description: {
         de: 'Ein vom Kanban-System inspirierter Aufgabenmanager. Erstelle und organisiere Aufgaben per Drag-and-drop und weise Benutzer sowie Kategorien zu.',

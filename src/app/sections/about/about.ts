@@ -11,7 +11,7 @@ export class About {
   private readonly element = inject(ElementRef<HTMLElement>);
   private readonly destroyRef = inject(DestroyRef);
 
-  protected readonly portraitPath = '/img/about/about-portrait.webp';
+  protected readonly portraitPath = '/img/about/about-portrait-v2.webp';
 
   constructor() {
     afterNextRender(() => {

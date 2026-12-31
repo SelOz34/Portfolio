@@ -81,35 +81,26 @@
             </p>
 
             <div class="portfolio__buttons">
-              @if (project.id === 'join') {
-                <button class="portfolio__button" type="button" (click)="joinDialog.showModal()">
+              @if (project.githubUrl) {
+                <a
+                  class="portfolio__button"
+                  [href]="project.githubUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   Github
-                </button>
-                <button class="portfolio__button" type="button" (click)="joinDialog.showModal()">
-                  Live Test
-                </button>
-              } @else {
-                @if (project.githubUrl) {
-                  <a
-                    class="portfolio__button"
-                    [href]="project.githubUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Github
-                  </a>
-                }
+                </a>
+              }
 
-                @if (project.liveUrl) {
-                  <a
-                    class="portfolio__button"
-                    [href]="project.liveUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live Test
-                  </a>
-                }
+              @if (project.liveUrl) {
+                <a
+                  class="portfolio__button"
+                  [href]="project.liveUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Live Test
+                </a>
               }
             </div>
           </div>
@@ -117,42 +108,4 @@
       }
     </div>
   </div>
-
-  <dialog
-    #joinDialog
-    class="portfolio-dialog"
-    [attr.aria-label]="language() === 'de' ? 'JOIN – in Bearbeitung' : 'JOIN – under construction'"
-    aria-modal="true"
-    (click)="$event.target === joinDialog && joinDialog.close()"
-    (keydown.escape)="joinDialog.close()"
-    tabindex="0"
-  >
-    <button
-      class="portfolio-dialog__close"
-      type="button"
-      (click)="joinDialog.close()"
-      [attr.aria-label]="language() === 'de' ? 'Dialog schließen' : 'Close dialog'"
-    >
-      <span aria-hidden="true">✕</span>
-    </button>
-
-    <button
-      class="portfolio-dialog__image-button"
-      type="button"
-      (click)="joinDialog.close()"
-      [attr.aria-label]="
-        language() === 'de'
-          ? 'Dialog durch Klick auf das Bild schließen'
-          : 'Close dialog by clicking the image'
-      "
-    >
-      <img
-        class="portfolio-dialog__image"
-        src="/img/projects/join-under-construction-optimized.webp"
-        [alt]="language() === 'de' ? 'JOIN ist noch in Bearbeitung' : 'JOIN is under construction'"
-        width="800"
-        height="859"
-      />
-    </button>
-  </dialog>
 </section>

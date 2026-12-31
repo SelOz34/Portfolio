@@ -107,13 +107,13 @@ export class Portfolio {
       title: 'Join',
       imageSrc: '/img/projects/join.png',
       completionDate: '12/26',
-      technologies: ['Angular', 'TypeScript', 'HTML', 'CSS', 'Firebase'],
+      technologies: ['Angular', 'TypeScript', 'HTML', 'CSS', 'Supabase'],
       description: {
         de: 'Ein vom Kanban-System inspirierter Aufgabenmanager. Erstelle und organisiere Aufgaben per Drag-and-drop und weise Benutzer sowie Kategorien zu.',
         en: 'Task manager inspired by the Kanban System. Create and organize tasks using drag and drop functions, assign users and categories.',
       },
-      githubUrl: '',
-      liveUrl: '',
+      githubUrl: 'https://github.com/SelOz34/join-project',
+      liveUrl: 'https://join.selim-ozbek.de',
       showLiveTest: true,
     },
   ];

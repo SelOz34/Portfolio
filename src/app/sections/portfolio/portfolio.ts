@@ -85,7 +85,7 @@ export class Portfolio {
         en: 'Based on the PokéAPI a simple library that provides and catalogues pokemon information.',
       },
       githubUrl: 'https://github.com/SelOz34/PokeDex',
-      liveUrl: 'https://selimoezbek.developerakademie.net/PokeDex/index.html',
+      liveUrl: 'https://pokedex.selim-ozbek.de',
       showLiveTest: true,
     },
     {
